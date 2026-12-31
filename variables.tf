@@ -1,5 +1,5 @@
 variable "environnement" {
-    description = "envirionnement de deploiement"
-  type = string
-  default = "dev"
+  description = "envirionnement de deploiement"
+  type        = string
+  default     = "dev"
 }
