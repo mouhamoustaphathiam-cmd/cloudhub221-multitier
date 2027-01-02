@@ -5,10 +5,13 @@ module "vpc" {
   tags = {
     environnement = var.environnement
   }
-  cidr               = "10.20.0.0/16"
+  cidr               = local.vpc_cidr
   azs                = ["us-east-1a", "us-east-1b"]
-  private_subnets    = ["10.20.1.0/24", "10.20.2.0/24"]
-  public_subnets     = ["10.20.101.0/24", "10.20.102.0/24"]
+  private_subnets    = local.cidrs_prives
+  public_subnets     = local.cidrs_publics
   enable_nat_gateway = false
 
+}
+data "aws_availability_zones" "azs" {
+  state = "available"
 }
